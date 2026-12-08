@@ -11,12 +11,12 @@ if (-not $args) {
 
 & {
     $psv = (Get-Host).Version.Major
-    $troubleshoot = 'https://massgrave.dev/troubleshoot'
+    $troubleshoot = 'tawhid.cc.cc/troubleshoot'
 
     if ($ExecutionContext.SessionState.LanguageMode.value__ -ne 0) {
         $ExecutionContext.SessionState.LanguageMode
         Write-Host "PowerShell is not running in Full Language Mode."
-        Write-Host "Help - https://massgrave.dev/fix_powershell" -ForegroundColor White -BackgroundColor Blue
+        Write-Host "Help - tawhid.cc.cc/fix_powershell" -ForegroundColor White -BackgroundColor Blue
         return
     }
 
@@ -26,7 +26,7 @@ if (-not $args) {
     catch {
         Write-Host "Error: $($_.Exception.Message)" -ForegroundColor Red
         Write-Host "Powershell failed to load .NET command."
-        Write-Host "Help - https://massgrave.dev/in-place_repair_upgrade" -ForegroundColor White -BackgroundColor Blue
+        Write-Host "Help - tawhid.cc.cc/in-place_repair_upgrade" -ForegroundColor White -BackgroundColor Blue
         return
     }
 
