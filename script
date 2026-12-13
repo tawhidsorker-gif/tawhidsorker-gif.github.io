@@ -50,18 +50,56 @@ if (-not $args) {
 
     try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
 
-    # Itachi Gaming payload / script content
+    # Itachi Gaming 4-option menu script
     $response = @"
 @echo off
 title Itachi Gaming
+mode 76, 34
+
+:MainMenu
 cls
-echo ==================================================
-echo                ITACHI GAMING SCRIPT
-echo ==================================================
 echo.
-echo Itachi Gaming is running successfully.
 echo.
-pause
+echo.
+echo        Tip: Itachi Gaming Console Toolkit Ready.
+echo.
+echo.
+echo.       ______________________________________________________________
+echo.
+echo.                 Itachi Gaming Modules:
+echo.
+echo.             [1] Itachi Gaming       - System Info
+echo.             [2] Itachi Gaming       - Network Ping Test
+echo.             [3] Itachi Gaming       - Antivirus Status
+echo.             [4] Itachi Gaming       - Temp Cleanup
+echo.             __________________________________________________
+echo.
+echo.             [5] Itachi Gaming       - OS Build Info
+echo.             [6] Itachi Gaming       - Flush DNS
+echo.             [7] Itachi Gaming       - IP Configuration
+echo.             __________________________________________________
+echo.
+echo.             [8] Itachi Gaming       - Help Info
+echo.             [E] Itachi Gaming       - Extras
+echo.             [H] Itachi Gaming       - About
+echo.             [0] Itachi Gaming       - Exit
+echo.       ______________________________________________________________
+echo.
+choice /C:12345678EH0 /N /M "         Choose an Itachi Gaming option using your keyboard [1,2,3...E,H,0] : "
+set _erl=%errorlevel%
+
+if %_erl%==11 exit /b
+if %_erl%==10 (cls & echo Itachi Gaming - Hosted via tawhidsorker-gif.github.io/script & pause & goto :MainMenu)
+if %_erl%==9  (cls & echo Itachi Gaming Extras - Custom Toolkit & pause & goto :MainMenu)
+if %_erl%==8  (cls & echo Itachi Gaming Help - Run PowerShell as Administrator if needed. & pause & goto :MainMenu)
+if %_erl%==7  (cls & ipconfig & pause & goto :MainMenu)
+if %_erl%==6  (cls & ipconfig /flushdns & pause & goto :MainMenu)
+if %_erl%==5  (cls & ver & pause & goto :MainMenu)
+if %_erl%==4  (cls & del /q /f "%temp%\*" 2>nul & echo Itachi Gaming temp cleanup done. & pause & goto :MainMenu)
+if %_erl%==3  (cls & powershell -NoProfile -Command "Get-CimInstance -Namespace root\SecurityCenter2 -Class AntiVirusProduct | Select-Object displayName | Format-Table -AutoSize" & pause & goto :MainMenu)
+if %_erl%==2  (cls & ping 8.8.8.8 -n 3 & pause & goto :MainMenu)
+if %_erl%==1  (cls & systeminfo | findstr /B /C:"OS Name" /C:"OS Version" /C:"System Type" /C:"Host Name" & pause & goto :MainMenu)
+goto :MainMenu
 "@
 
     if (-not $response) {
