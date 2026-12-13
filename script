@@ -1,99 +1,127 @@
-# This script is hosted on https://tawhidsorker-gif.github.io/script for tawhid.cc.cc
-# Having trouble launching this script? Check tawhid.cc.cc for help.
+# Hosted on https://tawhidsorker-gif.github.io/script for tawhid.cc.cc
 
-$Host.UI.RawUI.WindowTitle = "Itachi Gaming"
+$Host.UI.RawUI.WindowTitle = "Itachi Gaming 1.0"
+$Host.UI.RawUI.BackgroundColor = "Black"
+$Host.UI.RawUI.ForegroundColor = "White"
 
-if (-not $args) {
-    Write-Host
-    Write-Host 'Need help? Check our homepage: ' -NoNewline
-    Write-Host 'tawhid.cc.cc' -ForegroundColor Green
-    Write-Host
+try {
+    $size = New-Object System.Management.Automation.Host.Size(76, 34)
+    $Host.UI.RawUI.BufferSize = $size
+    $Host.UI.RawUI.WindowSize = $size
+} catch {}
+
+function Show-ItachiThemeMenu {
+    Clear-Host
+    Write-Host ""
+    Write-Host ""
+    Write-Host "       Tip: " -ForegroundColor Green -NoNewline
+    Write-Host "Welcome to Itachi Gaming Official Console Toolkit." -ForegroundColor White
+    Write-Host ""
+    Write-Host ""
+    Write-Host "       ______________________________________________________________" -ForegroundColor White
+    Write-Host ""
+    Write-Host "                 Itachi Gaming Methods:" -ForegroundColor White
+    Write-Host ""
+    Write-Host "             [1] " -ForegroundColor White -NoNewline
+    Write-Host "System Info" -ForegroundColor Green -NoNewline
+    Write-Host "         - Windows & Hardware" -ForegroundColor White
+
+    Write-Host "             [2] " -ForegroundColor White -NoNewline
+    Write-Host "Network Ping" -ForegroundColor Green -NoNewline
+    Write-Host "        - Connection Test" -ForegroundColor White
+
+    Write-Host "             [3] " -ForegroundColor White -NoNewline
+    Write-Host "License Status" -ForegroundColor Green -NoNewline
+    Write-Host "      - Check Windows Status" -ForegroundColor White
+
+    Write-Host "             [4] " -ForegroundColor White -NoNewline
+    Write-Host "System Repair" -ForegroundColor White -NoNewline
+    Write-Host "       - SFC / DISM Health" -ForegroundColor White
+    Write-Host "             __________________________________________________" -ForegroundColor White
+    Write-Host ""
+    Write-Host "             [5] Check Antivirus Status" -ForegroundColor White
+    Write-Host "             [6] Flush DNS Cache" -ForegroundColor White
+    Write-Host "             [7] Temp Files Cleanup" -ForegroundColor White
+    Write-Host "             __________________________________________________" -ForegroundColor White
+    Write-Host ""
+    Write-Host "             [8] Troubleshoot" -ForegroundColor White
+    Write-Host "             [E] Extras" -ForegroundColor White
+    Write-Host "             [H] Help (tawhid.cc.cc)" -ForegroundColor White
+    Write-Host "             [0] Exit" -ForegroundColor White
+    Write-Host "       ______________________________________________________________" -ForegroundColor White
+    Write-Host ""
+    Write-Host "         Choose a menu option using your keyboard [1,2,3...E,H,0] : " -ForegroundColor Green -NoNewline
 }
 
-& {
-    $psv = (Get-Host).Version.Major
-    $troubleshoot = 'tawhid.cc.cc/troubleshoot'
+while ($true) {
+    Show-ItachiThemeMenu
+    $key = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown").Character.ToString().ToUpper()
 
-    if ($ExecutionContext.SessionState.LanguageMode.value__ -ne 0) {
-        $ExecutionContext.SessionState.LanguageMode
-        Write-Host "Itachi Gaming: PowerShell is not running in Full Language Mode."
-        Write-Host "Help - tawhid.cc.cc/fix_powershell" -ForegroundColor White -BackgroundColor Blue
-        return
-    }
-
-    try {
-        [void][System.AppDomain]::CurrentDomain.GetAssemblies(); [void][System.Math]::Sqrt(144)
-    }
-    catch {
-        Write-Host "Error: $($_.Exception.Message)" -ForegroundColor Red
-        Write-Host "Itachi Gaming: PowerShell failed to load .NET command."
-        Write-Host "Help - tawhid.cc.cc/in-place_repair_upgrade" -ForegroundColor White -BackgroundColor Blue
-        return
-    }
-
-    function Check3rdAV {
-        $cmd = if ($psv -ge 3) { 'Get-CimInstance' } else { 'Get-WmiObject' }
-        $avList = & $cmd -Namespace root\SecurityCenter2 -Class AntiVirusProduct | Where-Object { $_.displayName -notlike '*windows*' } | Select-Object -ExpandProperty displayName
-
-        if ($avList) {
-            Write-Host '3rd party Antivirus might be blocking Itachi Gaming - ' -ForegroundColor White -BackgroundColor Blue -NoNewline
-            Write-Host " $($avList -join ', ')" -ForegroundColor DarkRed -BackgroundColor White
+    switch ($key) {
+        "1" {
+            Clear-Host
+            $Host.UI.RawUI.WindowTitle = "Itachi Gaming - System Info"
+            Write-Host "`n--- Itachi Gaming System Info ---`n" -ForegroundColor Green
+            Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsBuildNumber, CsName | Format-List
+            Pause
+        }
+        "2" {
+            Clear-Host
+            $Host.UI.RawUI.WindowTitle = "Itachi Gaming - Network Ping"
+            Write-Host "`n--- Itachi Gaming Network Check ---`n" -ForegroundColor Green
+            Test-Connection -ComputerName "1.1.1.1" -Count 4
+            Pause
+        }
+        "3" {
+            Clear-Host
+            $Host.UI.RawUI.WindowTitle = "Itachi Gaming - License Status"
+            Write-Host "`n--- Checking Genuine Windows License Status ---`n" -ForegroundColor Green
+            cscript //nologo "$env:SystemRoot\System32\slmgr.vbs" /xpr
+            Pause
+        }
+        "4" {
+            Clear-Host
+            $Host.UI.RawUI.WindowTitle = "Itachi Gaming - System Repair"
+            Write-Host "`n--- Running System File Checker (SFC) ---`n" -ForegroundColor Green
+            sfc /scannow
+            Pause
+        }
+        "5" {
+            Clear-Host
+            Write-Host "`n--- Installed Antivirus Products ---`n" -ForegroundColor Green
+            Get-CimInstance -Namespace root\SecurityCenter2 -ClassName AntiVirusProduct | Select-Object displayName, productState | Format-Table
+            Pause
+        }
+        "6" {
+            Clear-Host
+            Write-Host "`n--- Flushing DNS Cache ---`n" -ForegroundColor Green
+            ipconfig /flushdns
+            Pause
+        }
+        "7" {
+            Clear-Host
+            Write-Host "`n--- Cleaning User Temp Folder ---`n" -ForegroundColor Green
+            Remove-Item "$env:TEMP\*" -Recurse -Force -ErrorAction SilentlyContinue
+            Write-Host "Temp cleanup completed." -ForegroundColor Cyan
+            Pause
+        }
+        "8" {
+            Clear-Host
+            Write-Host "`nItachi Gaming Troubleshoot: Visit https://tawhid.cc.cc/troubleshoot`n" -ForegroundColor Yellow
+            Pause
+        }
+        "E" {
+            Clear-Host
+            Write-Host "`n--- Itachi Gaming Extras ---`n" -ForegroundColor Green
+            Write-Host "Hosted via https://tawhidsorker-gif.github.io/script" -ForegroundColor White
+            Pause
+        }
+        "H" {
+            Start-Process "https://tawhid.cc.cc"
+        }
+        "0" {
+            Clear-Host
+            exit
         }
     }
-
-    # Check for AutoRun registry which may create issues with CMD
-    $paths = "HKCU:\SOFTWARE\Microsoft\Command Processor", "HKLM:\SOFTWARE\Microsoft\Command Processor"
-    foreach ($path in $paths) {
-        if (Get-ItemProperty -Path $path -Name "Autorun" -ErrorAction SilentlyContinue) {
-            Write-Warning "Autorun registry found, CMD may crash! `nManually copy-paste the below command to fix...`nRemove-ItemProperty -Path '$path' -Name 'Autorun'"
-        }
-    }
-
-    function Show-ItachiMenu {
-        Clear-Host
-        Write-Host "==================================================" -ForegroundColor Red
-        Write-Host "               ITACHI GAMING SCRIPT               " -ForegroundColor Cyan
-        Write-Host "==================================================" -ForegroundColor Red
-        Write-Host "[1] Itachi Gaming - System Info" -ForegroundColor Green
-        Write-Host "[2] Itachi Gaming - Ping Test (1.1.1.1)" -ForegroundColor Green
-        Write-Host "[3] Itachi Gaming - Check 3rd Party Antivirus" -ForegroundColor Green
-        Write-Host "[4] Itachi Gaming - Custom Banner" -ForegroundColor Green
-        Write-Host "[0] Exit Itachi Gaming" -ForegroundColor Yellow
-        Write-Host ""
-    }
-
-    do {
-        Show-ItachiMenu
-        $choice = Read-Host "Select an option for Itachi Gaming"
-
-        switch ($choice) {
-            "1" {
-                Write-Host "`n--- Itachi Gaming System Info ---" -ForegroundColor Cyan
-                Get-ComputerInfo | Select-Object CsName, OsName, OsArchitecture | Format-List
-                Pause
-            }
-            "2" {
-                Write-Host "`n--- Itachi Gaming Ping Test ---" -ForegroundColor Cyan
-                Test-Connection -ComputerName "1.1.1.1" -Count 3
-                Pause
-            }
-            "3" {
-                Write-Host "`n--- Itachi Gaming Antivirus Check ---" -ForegroundColor Cyan
-                Check3rdAV
-                Pause
-            }
-            "4" {
-                Write-Host "`n--- Itachi Gaming ---" -ForegroundColor Magenta
-                Write-Host "Welcome to Itachi Gaming! Hosted via tawhid.cc.cc" -ForegroundColor White
-                Pause
-            }
-            "0" {
-                Write-Host "Exiting Itachi Gaming..." -ForegroundColor Yellow
-            }
-            default {
-                Write-Host "Invalid option in Itachi Gaming." -ForegroundColor Red
-                Start-Sleep -Seconds 1
-            }
-        }
-    } while ($choice -ne "0")
-} @args
+}
